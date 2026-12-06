@@ -1,0 +1,1907 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catálogo de Imóveis — João Pessoa e Região</title>
+<meta name="description" content="Curadoria de lançamentos, imóveis em obras e prontos para morar em João Pessoa e região. Fale direto com o corretor.">
+<meta name="theme-color" content="#102A38">
+<link rel="icon" type="image/png" sizes="48x48" href="icon-48.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Elton Imóveis">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F5F1EA;
+    --surface:#FFFFFF;
+    --ink:#12232E;
+    --ink-2:#3C4C55;
+    --muted:#6E7B82;
+    --line:#E4DCCF;
+    --gold:#B08C4F;
+    --gold-2:#8F6F3C;
+    --navy:#102A38;
+    --radius:18px;
+    --shadow:0 14px 34px rgba(18,35,46,.10);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;background:#0A1B24}
+  body{
+    margin:0;
+    font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+    background:transparent;
+    color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  /* Fundo contínuo com fotos de João Pessoa (slideshow fixo, sem espaço vazio) */
+  .bgwrap{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+  .bg-slide{
+    position:absolute;inset:0;background-position:center;background-size:cover;
+    opacity:0;animation:bgfade 45s infinite;
+  }
+  .bg-slide:nth-child(1){animation-delay:0s}
+  .bg-slide:nth-child(2){animation-delay:9s}
+  .bg-slide:nth-child(3){animation-delay:18s}
+  .bg-slide:nth-child(4){animation-delay:27s}
+  .bg-slide:nth-child(5){animation-delay:36s}
+  @keyframes bgfade{
+    0%{opacity:0}
+    2%{opacity:1}
+    18%{opacity:1}
+    20%{opacity:0}
+    100%{opacity:0}
+  }
+  .bg-veil{
+    position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(8,22,30,.5) 0%,rgba(8,22,30,.58) 60%,rgba(8,22,30,.68) 100%);
+  }
+  img{display:block;max-width:100%}
+  [hidden]{display:none !important}
+  button{font:inherit}
+  a{color:inherit}
+  :focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:6px}
+
+  /* ── Top bar ─────────────────────────────────────── */
+  .topbar{
+    position:sticky;top:0;z-index:40;
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+    padding:12px clamp(16px,4vw,40px);
+    background:rgba(245,241,234,.86);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;min-width:0;flex:1 1 auto;overflow:hidden}
+  .brand > span{min-width:0;overflow:hidden}
+  .monogram{
+    flex:0 0 auto;width:42px;height:42px;border-radius:12px;
+    background:var(--navy);color:#F6EFE2;
+    display:grid;place-items:center;
+    font-family:Fraunces,Georgia,serif;font-size:18px;letter-spacing:.5px;
+    box-shadow:inset 0 0 0 1px rgba(198,161,91,.55);
+    overflow:hidden;
+  }
+  .monogram img{width:100%;height:100%;object-fit:cover;border-radius:inherit}
+  .brand strong{
+    display:block;font-family:Fraunces,Georgia,serif;font-size:17px;font-weight:600;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .brand small{
+    display:block;color:var(--muted);font-size:11px;letter-spacing:.09em;
+    text-transform:uppercase;white-space:nowrap;
+  }
+  .btn-wa-top{
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--navy);color:#fff;border:0;border-radius:999px;
+    padding:10px 18px;font-weight:600;font-size:13.5px;cursor:pointer;
+    text-decoration:none;transition:transform .15s,background .15s;white-space:nowrap;
+    flex:0 0 auto;
+  }
+  .btn-wa-top:hover{background:#1A3B4D;transform:translateY(-1px)}
+  .qr-top{
+    display:grid;place-items:center;width:42px;height:42px;border-radius:50%;
+    border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;
+    flex:0 0 auto;transition:border-color .15s;
+  }
+  .qr-top:hover{border-color:var(--gold)}
+  .qrmodal{
+    position:fixed;inset:0;z-index:210;display:none;place-items:center;padding:20px;
+    background:rgba(9,20,27,.85);backdrop-filter:blur(6px);
+  }
+  .qrmodal.open{display:grid}
+  .qrsheet{
+    position:relative;background:var(--bg);border-radius:22px;padding:28px 24px 24px;
+    max-width:420px;width:100%;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.4);
+  }
+  .qrsheet h3{font-family:Fraunces,Georgia,serif;font-size:24px;margin:6px 0 16px;color:var(--ink)}
+  .qr-eyebrow{font-size:11px;letter-spacing:.17em;text-transform:uppercase;color:var(--gold-2);font-weight:700;margin:0}
+  #qrbox{display:inline-block;background:#fff;padding:14px;border-radius:14px;border:1px solid var(--line)}
+  #qrbox img,#qrbox canvas{display:block}
+  .qr-url{word-break:break-all;font-size:12px;color:var(--muted);margin:14px 0 4px}
+  .qr-hint{font-size:12px;color:var(--ink-2);margin:0}
+  .qr-close{
+    position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;
+    border:0;background:#fff;cursor:pointer;font-size:18px;box-shadow:0 4px 14px rgba(0,0,0,.15);
+  }
+  @media (max-width:720px){.qr-top{width:38px;height:38px}}
+
+  /* ── Hero ────────────────────────────────────────── */
+  .hero{
+    position:relative;max-width:none;margin:0 auto;
+    background:
+      linear-gradient(180deg,rgba(9,24,32,.44) 0%,rgba(9,24,32,.34) 42%,rgba(9,24,32,.88) 100%),
+      url("joao-pessoa.jpg") center 42%/cover no-repeat;
+  }
+  .hero-in{
+    max-width:1200px;margin:0 auto;
+    padding:clamp(72px,11vw,120px) clamp(16px,4vw,40px) clamp(46px,7vw,64px);
+  }
+  .eyebrow{
+    font-size:11.5px;letter-spacing:.17em;text-transform:uppercase;
+    color:#EBCE93;font-weight:700;margin:0 0 14px;text-shadow:0 1px 14px rgba(0,0,0,.45);
+  }
+  .hero h1{
+    font-family:Fraunces,Georgia,serif;font-weight:500;
+    font-size:clamp(32px,5.4vw,58px);line-height:1.08;
+    margin:0 0 16px;letter-spacing:-.01em;
+    color:#FBF7EF;text-shadow:0 2px 26px rgba(0,0,0,.42);
+  }
+  .hero h1 em{font-style:italic;color:#F2D9A4;font-weight:500}
+  .hero .sub{max-width:620px;color:rgba(255,255,255,.87);font-size:clamp(15px,1.6vw,17px);line-height:1.65;margin:0 0 6px}
+  .stats{
+    display:flex;flex-wrap:wrap;gap:8px 30px;
+    padding:20px 0 4px;border-top:1px solid rgba(255,255,255,.3);margin-top:24px;
+  }
+  .stat{display:flex;align-items:baseline;gap:8px}
+  .stat b{font-family:Fraunces,Georgia,serif;font-size:27px;font-weight:600;color:#fff}
+  .stat span{font-size:11.5px;color:rgba(255,255,255,.68);text-transform:uppercase;letter-spacing:.08em;font-weight:600}
+  .credit{
+    position:absolute;right:14px;bottom:10px;
+    font-size:9.5px;color:rgba(255,255,255,.55);text-decoration:none;
+  }
+  .credit:hover{color:rgba(255,255,255,.9)}
+
+  /* ── Toolbar ─────────────────────────────────────── */
+  .toolbar{
+    position:sticky;top:67px;z-index:30;
+    background:rgba(245,241,234,.93);
+    backdrop-filter:blur(10px);
+    border-block:1px solid var(--line);
+    margin-top:0;
+  }
+  .toolbar-in{
+    max-width:1200px;margin:0 auto;
+    padding:14px clamp(16px,4vw,40px);
+    display:flex;flex-wrap:wrap;gap:10px;align-items:center;
+  }
+  .search{flex:1 1 250px;position:relative}
+  .search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);opacity:.42;pointer-events:none}
+  .search input{
+    width:100%;padding:11px 14px 11px 40px;border-radius:12px;
+    border:1px solid var(--line);background:#fff;font:inherit;font-size:14px;color:var(--ink);
+  }
+  .search input::placeholder{color:#9AA5AA}
+  select{
+    appearance:none;
+    padding:11px 34px 11px 14px;border-radius:12px;border:1px solid var(--line);
+    background:#fff url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236E7B82' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 13px center;
+    font:inherit;font-size:13.5px;color:var(--ink);cursor:pointer;max-width:230px;
+  }
+  select:hover{border-color:#CDBFA8}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;width:100%}
+  .chip{
+    border:1px solid var(--line);background:#fff;border-radius:999px;
+    padding:8px 15px;font-size:13px;font-weight:500;color:var(--ink-2);
+    cursor:pointer;transition:all .15s;white-space:nowrap;
+  }
+  .chip:hover{border-color:var(--gold)}
+  .chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+
+  /* ── Grid ────────────────────────────────────────── */
+  main{max-width:1200px;margin:0 auto;padding:26px clamp(16px,4vw,40px) 64px}
+  .count{font-size:13px;color:rgba(255,255,255,.8);margin:0 0 16px;text-shadow:0 1px 8px rgba(0,0,0,.55)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(272px,1fr));gap:22px}
+  .card{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    overflow:hidden;cursor:pointer;display:flex;flex-direction:column;
+    box-shadow:0 1px 2px rgba(18,35,46,.04);
+    transition:transform .2s,box-shadow .2s;
+  }
+  .card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+  .media{position:relative;aspect-ratio:4/3;overflow:hidden;background:#DCD5C8}
+  .media img{
+    position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;
+    transition:transform .55s ease;
+  }
+  .card:hover .media img{transform:scale(1.045)}
+  .ph{
+    position:absolute;inset:0;z-index:0;
+    display:flex;flex-direction:column;justify-content:flex-end;padding:16px;
+    background:linear-gradient(150deg,var(--g1,#17323E),var(--g2,#3D646F));
+    color:#F4EDE0;
+  }
+  .ph span{
+    position:absolute;top:4px;right:16px;
+    font-family:Fraunces,Georgia,serif;font-size:64px;line-height:1;opacity:.28;
+  }
+  .ph em{font-style:normal;font-family:Fraunces,Georgia,serif;font-size:17px;opacity:.88;letter-spacing:.02em;line-height:1.25}
+  .badge{
+    position:absolute;z-index:2;top:12px;left:12px;
+    font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;
+    padding:6px 10px;border-radius:999px;color:#fff;
+    background:rgba(16,42,56,.86);backdrop-filter:blur(4px);
+  }
+  .b-pre{background:rgba(120,84,54,.95)}
+  .b-lanc{background:rgba(160,124,62,.96)}
+  .b-obras{background:rgba(56,88,108,.96)}
+  .b-pronto{background:rgba(38,107,79,.96)}
+  .badge-table{
+    position:absolute;z-index:2;right:12px;bottom:12px;
+    font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
+    padding:5px 10px;border-radius:999px;color:#fff;
+    background:rgba(176,140,79,.96);backdrop-filter:blur(4px);
+  }
+  .card-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:5px;flex:1}
+  .kicker{font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--gold-2);font-weight:700;margin:0}
+  .card h3{font-family:Fraunces,Georgia,serif;font-size:21px;font-weight:600;margin:0;letter-spacing:-.01em;line-height:1.2}
+  .meta{margin:0;color:var(--muted);font-size:13px;line-height:1.45}
+  .card-foot{
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+    margin-top:auto;padding-top:12px;border-top:1px dashed var(--line);
+  }
+  .tipo{
+    font-size:11.5px;color:var(--ink-2);background:#F1EBE1;
+    border-radius:999px;padding:4px 10px;font-weight:600;white-space:nowrap;
+  }
+  .more{font-size:13px;font-weight:600;color:var(--gold-2);white-space:nowrap}
+  .empty{
+    text-align:center;padding:70px 20px;color:rgba(255,255,255,.78);
+    text-shadow:0 1px 10px rgba(0,0,0,.55);
+  }
+  .empty strong{display:block;font-family:Fraunces,Georgia,serif;color:#fff;font-size:22px;margin-bottom:6px;font-weight:600}
+
+  /* ── Bandas fotográficas no meio do grid ─────────── */
+  .grid-band{
+    grid-column:1/-1;position:relative;overflow:hidden;
+    border-radius:var(--radius);min-height:225px;
+    display:flex;align-items:flex-end;
+    padding:24px clamp(18px,3vw,30px);
+    background-size:cover;background-position:center 55%;
+    box-shadow:var(--shadow);color:#F7F2E8;
+  }
+  .grid-band::after{
+    content:"";position:absolute;inset:0;
+    background:
+      linear-gradient(90deg,rgba(9,24,32,.74) 0%,rgba(9,24,32,.28) 62%,rgba(9,24,32,.04) 100%),
+      linear-gradient(0deg,rgba(9,24,32,.6) 0%,rgba(9,24,32,0) 60%);
+  }
+  .grid-band > div{position:relative;z-index:1}
+  .grid-band .band-kicker{
+    font-size:10.5px;letter-spacing:.17em;text-transform:uppercase;
+    color:#EBCE93;font-weight:700;margin:0 0 6px;
+  }
+  .grid-band h4{
+    font-family:Fraunces,Georgia,serif;font-weight:500;
+    font-size:clamp(20px,2.6vw,29px);line-height:1.15;margin:0;
+    text-shadow:0 2px 20px rgba(0,0,0,.45);
+  }
+
+  /* ── Modal ───────────────────────────────────────── */
+  .modal{
+    position:fixed;inset:0;z-index:100;
+    display:grid;place-items:center;padding:16px;
+    background:rgba(9,20,27,.58);backdrop-filter:blur(5px);
+    opacity:0;pointer-events:none;transition:opacity .2s;
+  }
+  .modal.open{opacity:1;pointer-events:auto}
+  .sheet{
+    width:min(940px,100%);max-height:min(90vh,1000px);overflow:auto;
+    background:var(--bg);border-radius:22px;position:relative;
+    box-shadow:0 30px 80px rgba(0,0,0,.35);
+    transform:translateY(14px) scale(.99);transition:transform .25s;
+  }
+  .modal.open .sheet{transform:none}
+  .close{
+    position:absolute;top:14px;right:14px;z-index:5;
+    width:38px;height:38px;border-radius:50%;border:0;cursor:pointer;
+    background:rgba(255,255,255,.94);color:var(--ink);
+    font-size:20px;line-height:1;display:grid;place-items:center;
+    box-shadow:0 4px 14px rgba(0,0,0,.2);transition:background .15s;
+  }
+  .close:hover{background:#fff}
+  .m-media{position:relative;background:#15232B;max-height:430px;overflow:hidden}
+  .m-media img{width:100%;height:clamp(220px,44vw,430px);object-fit:cover}
+  .m-ph{
+    height:clamp(210px,40vw,360px);
+    display:flex;flex-direction:column;justify-content:flex-end;
+    padding:24px;color:#F4EDE0;
+    background:linear-gradient(150deg,var(--g1,#17323E),var(--g2,#3D646F));
+    position:relative;
+  }
+  .m-ph span{
+    position:absolute;top:10px;right:24px;
+    font-family:Fraunces,Georgia,serif;font-size:110px;line-height:1;opacity:.22;
+  }
+  .m-ph em{font-style:normal;font-family:Fraunces,Georgia,serif;font-size:26px;opacity:.9}
+  .thumbs{
+    display:flex;gap:8px;overflow-x:auto;padding:12px 16px;
+    background:var(--bg);scrollbar-width:none;
+  }
+  .thumbs::-webkit-scrollbar{display:none}
+  .thumb{
+    flex:0 0 auto;width:86px;height:62px;padding:0;border-radius:10px;overflow:hidden;
+    border:2px solid transparent;cursor:pointer;background:#ccc;opacity:.75;transition:.15s;
+  }
+  .thumb img{width:100%;height:100%;object-fit:cover}
+  .thumb:hover{opacity:1}
+  .thumb.on{border-color:var(--gold);opacity:1}
+  .table-embed{
+    margin:0 clamp(16px,3.5vw,34px) 2px;
+    border:1px solid var(--gold);border-radius:14px;overflow:hidden;background:#FBF5EA;
+  }
+  .table-embed summary{
+    cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;
+    padding:13px 16px;font-weight:700;font-size:13.5px;color:var(--gold-2);
+  }
+  .table-embed summary::-webkit-details-marker{display:none}
+  .table-embed summary::after{
+    content:"⌄";margin-left:auto;font-size:17px;transition:transform .2s;
+  }
+  .table-embed[open] summary::after{transform:rotate(180deg)}
+  .table-embed summary small{font-weight:500;color:var(--muted);font-size:11.5px;margin-left:2px}
+  .table-frame{background:#fff;border-top:1px solid var(--line)}
+  .table-frame iframe{width:100%;height:540px;border:0;display:block}
+  .table-foot{padding:10px 14px;border-top:1px solid var(--line);background:#FBF5EA}
+  .table-foot .btn{font-size:13px;padding:10px 14px}
+  .m-body{
+    padding:22px clamp(18px,3.5vw,34px) 30px;
+    display:grid;grid-template-columns:1.25fr .75fr;gap:28px;align-items:start;
+  }
+  .m-body .kicker{margin-bottom:8px}
+  .m-body h2{
+    font-family:Fraunces,Georgia,serif;font-weight:600;
+    font-size:clamp(25px,3.6vw,35px);line-height:1.12;margin:0 0 8px;letter-spacing:-.01em;
+  }
+  .m-meta{color:var(--muted);font-size:14px;margin:0 0 16px}
+  .m-desc{font-size:15px;line-height:1.7;color:var(--ink-2);margin:0 0 18px}
+  .disclaimer{font-size:11.5px;color:var(--muted);line-height:1.65;margin:0}
+  .specs{
+    background:#fff;border:1px solid var(--line);border-radius:16px;
+    padding:4px 16px;box-shadow:0 1px 2px rgba(18,35,46,.04);
+  }
+  .spec{
+    display:flex;justify-content:space-between;gap:14px;
+    padding:11px 0;border-bottom:1px dashed var(--line);font-size:13.5px;
+  }
+  .spec:last-child{border-bottom:0}
+  .spec span{color:var(--muted)}
+  .spec strong{text-align:right;font-weight:600}
+  .actions{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+  .btn{
+    display:flex;align-items:center;justify-content:center;gap:9px;
+    padding:13px 18px;border-radius:13px;font-weight:600;font-size:14px;
+    text-decoration:none;border:1px solid transparent;cursor:pointer;
+    transition:background .15s,border-color .15s,transform .15s;
+  }
+  .btn:hover{transform:translateY(-1px)}
+  .btn-wa{background:#1FA855;color:#fff}
+  .btn-wa:hover{background:#188C45}
+  .btn-ghost{border-color:var(--line);background:#fff;color:var(--ink)}
+  .btn-ghost:hover{border-color:var(--gold)}
+  .btn-table{border-color:var(--gold);background:#FBF5EA;color:var(--gold-2)}
+  .btn-table:hover{background:#F6ECD9;border-color:var(--gold-2)}
+
+  /* ── Apresentação em tela cheia ──────────────────── */
+  .expand{
+    position:absolute;top:14px;left:14px;z-index:5;
+    width:38px;height:38px;border-radius:50%;border:0;cursor:pointer;
+    background:rgba(255,255,255,.94);color:var(--ink);
+    font-size:16px;display:grid;place-items:center;
+    box-shadow:0 4px 14px rgba(0,0,0,.2);transition:background .15s;
+  }
+  .expand:hover{background:#fff}
+  .m-media img{cursor:zoom-in}
+  .present{
+    position:fixed;inset:0;z-index:200;
+    display:none;flex-direction:column;
+    background:rgba(6,14,19,.97);
+    color:#F7F2E8;
+  }
+  .present.open{display:flex}
+  .present-stage{
+    position:relative;flex:1;min-height:0;
+    display:flex;align-items:center;justify-content:center;
+    padding:14px clamp(10px,7vw,90px);
+    touch-action:pan-y;
+  }
+  .present-stage img{
+    max-width:100%;max-height:100%;object-fit:contain;
+    border-radius:10px;box-shadow:0 30px 80px rgba(0,0,0,.5);
+    user-select:none;-webkit-user-drag:none;
+  }
+  .present-close,.present-nav{
+    position:absolute;z-index:2;border:0;cursor:pointer;
+    background:rgba(255,255,255,.12);color:#fff;border-radius:50%;
+    backdrop-filter:blur(6px);display:grid;place-items:center;
+    transition:background .15s;
+  }
+  .present-close{top:14px;right:14px;width:44px;height:44px;font-size:20px}
+  .present-nav{top:50%;transform:translateY(-50%);width:50px;height:50px;font-size:30px;line-height:1;padding-bottom:4px}
+  .present-nav.prev{left:12px}
+  .present-nav.next{right:12px}
+  .present-close:hover,.present-nav:hover{background:rgba(255,255,255,.24)}
+  .present-bar{
+    display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+    padding:12px clamp(16px,4vw,32px) max(14px,env(safe-area-inset-bottom));
+  }
+  .present-info{min-width:150px}
+  .present-info strong{display:block;font-family:Fraunces,Georgia,serif;font-size:17px;font-weight:600}
+  .present-info span{font-size:12px;color:rgba(255,255,255,.62);letter-spacing:.05em}
+  .present-thumbs{display:flex;gap:8px;overflow-x:auto;flex:1;scrollbar-width:none;padding:4px}
+  .present-thumbs::-webkit-scrollbar{display:none}
+  .pthumb{
+    flex:0 0 auto;width:76px;height:54px;border-radius:8px;overflow:hidden;
+    border:2px solid transparent;cursor:pointer;opacity:.55;background:#1A252B;padding:0;
+    transition:opacity .15s,border-color .15s;
+  }
+  .pthumb img{width:100%;height:100%;object-fit:cover}
+  .pthumb.on{border-color:#EBCE93;opacity:1}
+
+  /* ── Footer / FAB / toast ────────────────────────── */
+  footer{border-top:1px solid var(--line);background:#F0EADF;margin-top:20px}
+  .foot-in{
+    max-width:1200px;margin:0 auto;padding:34px clamp(16px,4vw,40px) 20px;
+    display:flex;flex-wrap:wrap;justify-content:space-between;gap:26px;align-items:flex-start;
+  }
+  .foot-brand{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+  .foot-brand strong{font-family:Fraunces,Georgia,serif;font-size:19px;font-weight:600;display:block}
+  .foot-brand small{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+  .foot-contact{font-size:13.5px;color:var(--ink-2);line-height:1.7;margin:0}
+  .foot-contact strong{color:var(--ink)}
+  .foot-wa{flex:0 0 auto}
+  .foot-actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+  .foot-qr{
+    display:flex;align-items:center;gap:12px;background:#fff;
+    border:1px solid var(--line);border-radius:14px;padding:10px 14px 10px 10px;
+    cursor:pointer;font:inherit;color:var(--ink);text-align:left;
+    transition:border-color .15s;
+  }
+  .foot-qr:hover{border-color:var(--gold)}
+  #footQr{width:92px;height:92px;display:grid;place-items:center;background:#fff}
+  #footQr img,#footQr canvas{width:92px !important;height:92px !important}
+  .foot-qr-label{font-size:12.5px;font-weight:600;line-height:1.35}
+  .foot-qr-label small{font-weight:500;color:var(--muted);font-size:11px}
+  .disclaimer-wrap{max-width:1200px;margin:0 auto;padding:0 clamp(16px,4vw,40px) 30px}
+  .disclaimer-wrap p{font-size:11.5px;color:var(--muted);line-height:1.65;margin:0;border-top:1px solid var(--line);padding-top:16px}
+  .cta{
+    background:
+      linear-gradient(180deg,rgba(9,24,32,.5) 0%,rgba(9,24,32,.78) 100%),
+      url("tambau.jpg") center 58%/cover no-repeat;
+    color:#F7F2E8;text-align:center;
+  }
+  .cta-in{max-width:760px;margin:0 auto;padding:clamp(56px,9vw,92px) clamp(16px,4vw,40px)}
+  .cta-kicker{
+    font-size:11px;letter-spacing:.17em;text-transform:uppercase;
+    color:#EBCE93;font-weight:700;margin:0 0 12px;
+  }
+  .cta h2{
+    font-family:Fraunces,Georgia,serif;font-weight:500;
+    font-size:clamp(26px,4vw,42px);line-height:1.14;margin:0 0 12px;
+    letter-spacing:-.01em;
+  }
+  .cta h2 em{font-style:italic;color:#F2D9A4}
+  .cta p.cta-sub{
+    color:rgba(255,255,255,.83);font-size:15px;line-height:1.65;
+    margin:0 auto 26px;max-width:520px;
+  }
+  .cta-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+  .cta-actions .btn{min-width:210px}
+  .fab{
+    position:fixed;right:18px;bottom:18px;z-index:60;
+    width:56px;height:56px;border-radius:50%;
+    background:#1FA855;color:#fff;display:grid;place-items:center;
+    box-shadow:0 10px 26px rgba(31,168,85,.42);
+    transition:transform .15s,background .15s;
+  }
+  .fab:hover{transform:translateY(-2px) scale(1.03);background:#188C45}
+  .toast{
+    position:fixed;left:50%;bottom:26px;transform:translate(-50%,14px);
+    z-index:120;background:var(--navy);color:#fff;
+    padding:12px 20px;border-radius:999px;font-size:13.5px;font-weight:500;
+    box-shadow:0 12px 30px rgba(0,0,0,.3);
+    opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;
+    max-width:calc(100vw - 32px);text-align:center;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  @media (max-width:760px){
+    .m-body{grid-template-columns:1fr;gap:20px}
+    .m-media,.m-media img{max-height:46vh}
+    .sheet{max-height:92vh}
+    .table-frame iframe{height:420px}
+  }
+  @media (max-width:720px){
+    .topbar{padding:10px 16px}
+    .brand small{display:none}
+    .btn-wa-top{padding:9px 14px;font-size:12.5px}
+    .toolbar{top:63px}
+    .toolbar-in{padding:12px 16px}
+    select{flex:1 1 140px;max-width:none}
+    .chips{overflow-x:auto;flex-wrap:nowrap;padding-bottom:2px}
+    .chip{flex:0 0 auto}
+    .stat b{font-size:23px}
+    .grid-band{min-height:180px;background-position:center 60%}
+    .present-stage{padding:10px 56px}
+    .present-nav{width:42px;height:42px;font-size:26px}
+    .present-nav.prev{left:6px}
+    .present-nav.next{right:6px}
+    .pthumb{width:64px;height:46px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{transition:none !important;animation:none !important;scroll-behavior:auto !important}
+  }
+</style>
+</head>
+<body>
+
+<div class="bgwrap" aria-hidden="true">
+  <div class="bg-slide" style="background-image:url('joao-pessoa.jpg')"></div>
+  <div class="bg-slide" style="background-image:url('tambau.jpg')"></div>
+  <div class="bg-slide" style="background-image:url('farol.jpg')"></div>
+  <div class="bg-slide" style="background-image:url('bessa.jpg')"></div>
+  <div class="bg-slide" style="background-image:url('penha.jpg')"></div>
+  <div class="bg-veil"></div>
+</div>
+
+<header class="topbar">
+  <a class="brand" href="#" aria-label="Início">
+    <span class="monogram" id="monogram">JP</span>
+    <span>
+      <strong id="brandName">JP Imóveis</strong>
+      <small>Catálogo de imóveis · João Pessoa</small>
+    </span>
+  </a>
+  <button class="qr-top" id="qrTop" type="button" aria-label="Mostrar QR Code para abrir no iPad" title="Abrir no iPad (QR Code)">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM21 14v3M17 21h4v-3"/></svg>
+  </button>
+  <a class="btn-wa-top" id="topWa" href="#" target="_blank" rel="noopener">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 6.3A7.85 7.85 0 0 0 12 4a7.94 7.94 0 0 0-6.9 11.9L4 20l4.2-1.1A7.9 7.9 0 0 0 12 19.9a7.94 7.94 0 0 0 5.6-13.6Zm-5.6 12.2a6.6 6.6 0 0 1-3.4-.9l-.24-.14-2.5.65.67-2.43-.16-.25a6.58 6.58 0 0 1 10.2-8.14 6.5 6.5 0 0 1 1.9 4.63 6.59 6.59 0 0 1-6.47 6.58Zm3.6-4.93c-.2-.1-1.17-.58-1.35-.64s-.31-.1-.44.1-.5.64-.62.77-.23.15-.43.05a5.3 5.3 0 0 1-1.56-.96 5.9 5.9 0 0 1-1.08-1.35c-.11-.2 0-.3.09-.4s.2-.23.3-.35a1.3 1.3 0 0 0 .2-.33.36.36 0 0 0 0-.35c0-.1-.44-1.06-.6-1.45s-.32-.33-.44-.34h-.38a.72.72 0 0 0-.52.25 2.18 2.18 0 0 0-.68 1.62 3.8 3.8 0 0 0 .8 2 8.7 8.7 0 0 0 3.33 2.94c.47.2.83.32 1.11.41a2.67 2.67 0 0 0 1.23.08 2 2 0 0 0 1.32-.93 1.63 1.63 0 0 0 .11-.93c-.05-.08-.18-.13-.38-.23Z"/></svg>
+    Falar comigo
+  </a>
+</header>
+
+<section class="hero">
+  <div class="hero-in">
+    <p class="eyebrow">Curadoria imobiliária · João Pessoa e região</p>
+    <h1>Lançamentos e imóveis <em>selecionados</em></h1>
+    <p class="sub">
+      Uma seleção de empreendimentos de 7 construtoras — pré-lançamentos, obras em andamento
+      e unidades prontas para morar. Explore por bairro, compare e fale direto comigo.
+    </p>
+    <div class="stats">
+      <div class="stat"><b id="statImoveis">0</b><span>imóveis</span></div>
+      <div class="stat"><b id="statConstrutoras">0</b><span>construtoras</span></div>
+      <div class="stat"><b id="statBairros">0</b><span>localidades</span></div>
+    </div>
+  </div>
+  <a class="credit" href="https://commons.wikimedia.org/wiki/File:Jo%C3%A3o_Pessoa,_capital_da_Para%C3%ADba,_Brasil.jpg" target="_blank" rel="noopener">Foto: Marcos Elias de Oliveira Júnior · Wikimedia Commons (CC0)</a>
+</section>
+
+<div class="toolbar">
+  <div class="toolbar-in">
+    <div class="search">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#12232E" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+      <input id="q" type="search" placeholder="Buscar por nome, bairro ou construtora…" autocomplete="off">
+    </div>
+    <select id="fConstrutora" aria-label="Filtrar por construtora">
+      <option value="">Todas as construtoras</option>
+    </select>
+    <select id="fBairro" aria-label="Filtrar por bairro ou cidade">
+      <option value="">Todos os bairros</option>
+    </select>
+    <div class="chips" id="chips" role="group" aria-label="Filtrar por situação">
+      <button class="chip on" data-st="">Todos</button>
+      <button class="chip" data-st="pre">Pré-lançamento</button>
+      <button class="chip" data-st="lanc">Lançamento</button>
+      <button class="chip" data-st="obras">Em obras</button>
+      <button class="chip" data-st="pronto">Pronto</button>
+    </div>
+  </div>
+</div>
+
+<main>
+  <p class="count" id="count"></p>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" hidden>
+    <strong>Nenhum imóvel encontrado</strong>
+    Ajuste a busca ou os filtros para ver outras opções.
+  </div>
+</main>
+
+<section class="cta">
+  <div class="cta-in">
+    <p class="cta-kicker">Atendimento personalizado · João Pessoa</p>
+    <h2>Vamos encontrar o seu <em>próximo endereço</em>?</h2>
+    <p class="cta-sub">Fale comigo e receba a tabela de valores atualizada, fotos e disponibilidade de cada imóvel.</p>
+    <div class="cta-actions">
+      <a class="btn btn-wa" id="ctaWa" href="#" target="_blank" rel="noopener">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 6.3A7.85 7.85 0 0 0 12 4a7.94 7.94 0 0 0-6.9 11.9L4 20l4.2-1.1A7.9 7.9 0 0 0 12 19.9a7.94 7.94 0 0 0 5.6-13.6Zm-5.6 12.2a6.6 6.6 0 0 1-3.4-.9l-.24-.14-2.5.65.67-2.43-.16-.25a6.58 6.58 0 0 1 10.2-8.14 6.5 6.5 0 0 1 1.9 4.63 6.59 6.59 0 0 1-6.47 6.58Zm3.6-4.93c-.2-.1-1.17-.58-1.35-.64s-.31-.1-.44.1-.5.64-.62.77-.23.15-.43.05a5.3 5.3 0 0 1-1.56-.96 5.9 5.9 0 0 1-1.08-1.35c-.11-.2 0-.3.09-.4s.2-.23.3-.35a1.3 1.3 0 0 0 .2-.33.36.36 0 0 0 0-.35c0-.1-.44-1.06-.6-1.45s-.32-.33-.44-.34h-.38a.72.72 0 0 0-.52.25 2.18 2.18 0 0 0-.68 1.62 3.8 3.8 0 0 0 .8 2 8.7 8.7 0 0 0 3.33 2.94c.47.2.83.32 1.11.41a2.67 2.67 0 0 0 1.23.08 2 2 0 0 0 1.32-.93 1.63 1.63 0 0 0 .11-.93c-.05-.08-.18-.13-.38-.23Z"/></svg>
+        Falar no WhatsApp
+      </a>
+      <a class="btn btn-ghost" id="ctaInsta" href="#" target="_blank" rel="noopener" hidden>Instagram</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-in">
+    <div>
+      <div class="foot-brand">
+        <span class="monogram" id="monogramFoot" aria-hidden="true">JP</span>
+        <span>
+          <strong id="brandFoot">JP Imóveis</strong>
+          <small>Atendimento personalizado</small>
+        </span>
+      </div>
+      <p class="foot-contact">
+        <strong id="brokerName">Seu Nome</strong><br>
+        <span id="creci">CRECI-PB 000000</span><br>
+        <a id="footInsta" href="#" target="_blank" rel="noopener" hidden>Instagram</a>
+      </p>
+    </div>
+    <div class="foot-actions">
+      <a class="btn btn-wa" id="footWa" href="#" target="_blank" rel="noopener">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 6.3A7.85 7.85 0 0 0 12 4a7.94 7.94 0 0 0-6.9 11.9L4 20l4.2-1.1A7.9 7.9 0 0 0 12 19.9a7.94 7.94 0 0 0 5.6-13.6Zm-5.6 12.2a6.6 6.6 0 0 1-3.4-.9l-.24-.14-2.5.65.67-2.43-.16-.25a6.58 6.58 0 0 1 10.2-8.14 6.5 6.5 0 0 1 1.9 4.63 6.59 6.59 0 0 1-6.47 6.58Zm3.6-4.93c-.2-.1-1.17-.58-1.35-.64s-.31-.1-.44.1-.5.64-.62.77-.23.15-.43.05a5.3 5.3 0 0 1-1.56-.96 5.9 5.9 0 0 1-1.08-1.35c-.11-.2 0-.3.09-.4s.2-.23.3-.35a1.3 1.3 0 0 0 .2-.33.36.36 0 0 0 0-.35c0-.1-.44-1.06-.6-1.45s-.32-.33-.44-.34h-.38a.72.72 0 0 0-.52.25 2.18 2.18 0 0 0-.68 1.62 3.8 3.8 0 0 0 .8 2 8.7 8.7 0 0 0 3.33 2.94c.47.2.83.32 1.11.41a2.67 2.67 0 0 0 1.23.08 2 2 0 0 0 1.32-.93 1.63 1.63 0 0 0 .11-.93c-.05-.08-.18-.13-.38-.23Z"/></svg>
+        Falar no WhatsApp
+      </a>
+      <button class="foot-qr" id="footQrBtn" type="button" aria-label="Mostrar QR Code para abrir no iPad">
+        <span id="footQr" aria-hidden="true"></span>
+        <span class="foot-qr-label">Abrir no iPad<br><small>aponte a câmera no QR</small></span>
+      </button>
+    </div>
+  </div>
+  <div class="disclaimer-wrap">
+    <p>
+      Imagens meramente ilustrativas, cedidas pelas incorporadoras. Metragens, disponibilidade e condições
+      comerciais estão sujeitas a alteração sem aviso prévio. Valores sob consulta. Este catálogo é uma
+      curadoria de terceiros e não substitui o material oficial de cada empreendimento.
+      Fotos de fundo: vista aérea e orla de Tambaú por Marcos Elias de Oliveira Júnior (CC0);
+      praias do Bessa por MTur Destinos (domínio público) e da Penha por A. Júnior (CC BY 2.0);
+      Farol do Cabo Branco por Pbendito (CC BY-SA 2.5) — via Wikimedia Commons.
+    </p>
+  </div>
+</footer>
+
+<a class="fab" id="fab" href="#" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 6.3A7.85 7.85 0 0 0 12 4a7.94 7.94 0 0 0-6.9 11.9L4 20l4.2-1.1A7.9 7.9 0 0 0 12 19.9a7.94 7.94 0 0 0 5.6-13.6Zm-5.6 12.2a6.6 6.6 0 0 1-3.4-.9l-.24-.14-2.5.65.67-2.43-.16-.25a6.58 6.58 0 0 1 10.2-8.14 6.5 6.5 0 0 1 1.9 4.63 6.59 6.59 0 0 1-6.47 6.58Zm3.6-4.93c-.2-.1-1.17-.58-1.35-.64s-.31-.1-.44.1-.5.64-.62.77-.23.15-.43.05a5.3 5.3 0 0 1-1.56-.96 5.9 5.9 0 0 1-1.08-1.35c-.11-.2 0-.3.09-.4s.2-.23.3-.35a1.3 1.3 0 0 0 .2-.33.36.36 0 0 0 0-.35c0-.1-.44-1.06-.6-1.45s-.32-.33-.44-.34h-.38a.72.72 0 0 0-.52.25 2.18 2.18 0 0 0-.68 1.62 3.8 3.8 0 0 0 .8 2 8.7 8.7 0 0 0 3.33 2.94c.47.2.83.32 1.11.41a2.67 2.67 0 0 0 1.23.08 2 2 0 0 0 1.32-.93 1.63 1.63 0 0 0 .11-.93c-.05-.08-.18-.13-.38-.23Z"/></svg>
+</a>
+
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mName" tabindex="-1">
+    <button class="close" id="mClose" aria-label="Fechar detalhes">✕</button>
+    <button class="expand" id="mExpand" aria-label="Apresentar fotos em tela cheia" title="Apresentar fotos" hidden>⛶</button>
+    <div class="m-media" id="mMedia"></div>
+    <div class="thumbs" id="mThumbs"></div>
+    <details class="table-embed" id="mTableEmbed" hidden>
+      <summary>
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h8"/></svg>
+        <span>Tabela de valores atualizada <small>· toque para abrir aqui</small></span>
+      </summary>
+      <div class="table-frame">
+        <iframe id="mTableFrame" title="Tabela de valores atualizada" loading="lazy"></iframe>
+      </div>
+      <div class="table-foot">
+        <a class="btn btn-ghost btn-table" id="mTabela" href="#" target="_blank" rel="noopener">Abrir tabela no Drive</a>
+      </div>
+    </details>
+    <div class="m-body">
+      <div>
+        <p class="kicker" id="mKicker"></p>
+        <h2 id="mName"></h2>
+        <p class="m-meta" id="mMeta"></p>
+        <p class="m-desc" id="mDesc"></p>
+        <p class="disclaimer">
+          Imagens ilustrativas. Consulte disponibilidade, metragens e condições atualizadas.
+        </p>
+      </div>
+      <div>
+        <div class="specs" id="mSpecs"></div>
+        <div class="actions">
+          <a class="btn btn-wa" id="mWa" href="#" target="_blank" rel="noopener">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 6.3A7.85 7.85 0 0 0 12 4a7.94 7.94 0 0 0-6.9 11.9L4 20l4.2-1.1A7.9 7.9 0 0 0 12 19.9a7.94 7.94 0 0 0 5.6-13.6Zm-5.6 12.2a6.6 6.6 0 0 1-3.4-.9l-.24-.14-2.5.65.67-2.43-.16-.25a6.58 6.58 0 0 1 10.2-8.14 6.5 6.5 0 0 1 1.9 4.63 6.59 6.59 0 0 1-6.47 6.58Zm3.6-4.93c-.2-.1-1.17-.58-1.35-.64s-.31-.1-.44.1-.5.64-.62.77-.23.15-.43.05a5.3 5.3 0 0 1-1.56-.96 5.9 5.9 0 0 1-1.08-1.35c-.11-.2 0-.3.09-.4s.2-.23.3-.35a1.3 1.3 0 0 0 .2-.33.36.36 0 0 0 0-.35c0-.1-.44-1.06-.6-1.45s-.32-.33-.44-.34h-.38a.72.72 0 0 0-.52.25 2.18 2.18 0 0 0-.68 1.62 3.8 3.8 0 0 0 .8 2 8.7 8.7 0 0 0 3.33 2.94c.47.2.83.32 1.11.41a2.67 2.67 0 0 0 1.23.08 2 2 0 0 0 1.32-.93 1.63 1.63 0 0 0 .11-.93c-.05-.08-.18-.13-.38-.23Z"/></svg>
+            Conversar no WhatsApp
+          </a>
+          <button class="btn btn-ghost" id="mCopy" type="button">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.07 0l2.83-2.83a5 5 0 0 0-7.07-7.07L11.4 4.53"/><path d="M14 11a5 5 0 0 0-7.07 0L4.1 13.83a5 5 0 0 0 7.07 7.07l1.42-1.42"/></svg>
+            Copiar link deste imóvel
+          </button>
+          <a class="btn btn-table" id="mTabelaWa" href="#" target="_blank" rel="noopener" hidden>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h8"/></svg>
+            Solicitar tabela de valores
+          </a>
+          <a class="btn btn-ghost" id="mSite" href="#" target="_blank" rel="noopener" hidden>Página oficial do empreendimento</a>
+          <a class="btn btn-ghost" id="mDrive" href="#" target="_blank" rel="noopener" hidden>Mais fotos e material (Drive)</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="present" id="present" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Apresentação de fotos">
+  <button class="present-close" id="pClose" aria-label="Fechar apresentação">✕</button>
+  <div class="present-stage" id="pStage">
+    <button class="present-nav prev" id="pPrev" aria-label="Foto anterior">‹</button>
+    <img id="pImg" alt="">
+    <button class="present-nav next" id="pNext" aria-label="Próxima foto">›</button>
+  </div>
+  <div class="present-bar">
+    <div class="present-info">
+      <strong id="pName"></strong>
+      <span id="pCount"></span>
+    </div>
+    <div class="present-thumbs" id="pThumbs"></div>
+  </div>
+</div>
+
+<div class="qrmodal" id="qrModal" role="dialog" aria-modal="true" aria-label="QR Code para abrir no iPad">
+  <div class="qrsheet">
+    <button class="qr-close" id="qrClose" type="button" aria-label="Fechar">✕</button>
+    <p class="qr-eyebrow">Abrir no iPad</p>
+    <h3>Escaneie com a câmera do iPad</h3>
+    <div id="qrbox"></div>
+    <p class="qr-url" id="qrUrl"></p>
+    <p class="qr-hint">O iPad abre este catálogo na hora — sem computador.</p>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="qrcode.min.js"></script>
+<script>
+/* ═══════════════════════════════════════════════════════════════
+   CONFIGURAÇÃO — EDITE AQUI (nome, marca, CRECI e WhatsApp)
+   O WhatsApp deve estar no formato internacional, só números:
+   exemplo: 5583999999999
+   ═══════════════════════════════════════════════════════════════ */
+const CONFIG = {
+  broker: "Elton Batista",
+  brand: "Elton Batista Imóveis",
+  creci: "CRECI-PB 14349",
+  whatsapp: "5583999748431",
+  publicUrl: "",      // link publicado (ex.: https://eltonbatista.netlify.app)
+  photo: "foto-corretor.jpg",
+  instagram: "https://www.instagram.com/eltonbatistaimoveis/"
+};
+
+/* ═══════════════ DADOS DOS IMÓVEIS ═══════════════ */
+const DATA = [
+  /* ── NORDESTE INCORPORAÇÕES ── */
+  {
+    n: "Enseada", c: "Nordeste Incorporações", b: "Jardim Oceania", t: "Apartamento",
+    m: "20–180 m²", st: "lanc",
+    d: "Lançamento na Av. Afonso Pena com área verde, SPA, coworking, restaurante e lazer completo.",
+    imgs: [
+      "imagens/enseada/img-1.jpg",
+      "imagens/enseada/img-2.jpg",
+      "imagens/enseada/img-3.jpg",
+      "imagens/enseada/img-4.jpg",
+      "imagens/enseada/img-5.jpg",
+      "imagens/enseada/img-6.jpg"
+    ],
+    link: "https://nordesteinc.com.br/imovel/enseada/"
+  },
+  {
+    n: "Elevatto", c: "Nordeste Incorporações", b: "Bessa", t: "Apartamento",
+    m: "64–148 m²", st: "pre",
+    d: "Pré-lançamento no Bessa com academia, coworking, cinema e espaço comercial integrado.",
+    imgs: [
+      "imagens/elevatto/img-1.jpg",
+      "imagens/elevatto/img-2.jpg",
+      "imagens/elevatto/img-3.jpg",
+      "imagens/elevatto/img-4.jpg",
+      "imagens/elevatto/img-5.jpg",
+      "imagens/elevatto/img-6.jpg"
+    ],
+    link: "https://nordesteinc.com.br/imovel/ellevato/"
+  },
+  {
+    n: "Samburá", c: "Nordeste Incorporações", b: "Ponta de Matos, Cabedelo", t: "Apartamento",
+    m: "22–88 m²", st: "lanc",
+    d: "Lançamento em Ponta de Matos com piscina, academia, wine bar e restaurante.",
+    imgs: [
+      "imagens/sambura/img-1.jpg",
+      "imagens/sambura/img-2.jpg",
+      "imagens/sambura/img-3.jpg",
+      "imagens/sambura/img-4.jpg",
+      "imagens/sambura/img-5.jpg",
+      "imagens/sambura/img-6.jpg"
+    ],
+    link: "https://nordesteinc.com.br/imovel/sambura/"
+  },
+  {
+    n: "Yakã Residence Resort", c: "Nordeste Incorporações", b: "Ponta de Campina, Cabedelo", t: "Resort residencial",
+    m: "24–218 m²", st: "obras",
+    d: "Resort residencial com piscina de borda infinita, restaurante, coworking e lounges.",
+    imgs: [
+      "imagens/yaka-residence-resort/img-1.jpg",
+      "imagens/yaka-residence-resort/img-2.jpg",
+      "imagens/yaka-residence-resort/img-3.jpg",
+      "imagens/yaka-residence-resort/img-4.jpg",
+      "imagens/yaka-residence-resort/img-5.jpg",
+      "imagens/yaka-residence-resort/img-6.jpg"
+    ],
+    link: "https://nordesteinc.com.br/imovel/yaka-residence-resort/"
+  },
+  {
+    n: "Terrazzo Cessare", c: "Nordeste Incorporações", b: "Jardim Oceania", t: "Apartamento",
+    m: "26–78 m²", st: "pronto",
+    d: "Pronto para morar no Jardim Oceania com lazer completo e plantas compactas.",
+    imgs: [
+      "imagens/terrazzo-cessare/img-1.jpg",
+      "imagens/terrazzo-cessare/img-2.jpg",
+      "imagens/terrazzo-cessare/img-3.jpg",
+      "imagens/terrazzo-cessare/img-4.jpg",
+      "imagens/terrazzo-cessare/img-5.jpg",
+      "imagens/terrazzo-cessare/img-6.jpg"
+    ],
+    link: "https://nordesteinc.com.br/imovel/terrazzo-cessare/"
+  },
+  {
+    n: "Sieg Flat Residence", c: "Nordeste Incorporações", b: "Jardim Oceania", t: "Flat",
+    m: "19–49 m²", st: "pronto",
+    d: "Flat pronto perto do mar, com espaço gourmet, lounge e piscina na cobertura.",
+    imgs: [
+      "imagens/sieg-flat-residence/img-1.jpg",
+      "imagens/sieg-flat-residence/img-2.jpg",
+      "imagens/sieg-flat-residence/img-3.jpg",
+      "imagens/sieg-flat-residence/img-4.jpg",
+      "imagens/sieg-flat-residence/img-5.jpg",
+      "imagens/sieg-flat-residence/img-6.jpg"
+    ],
+    link: "https://nordesteinc.com.br/imovel/sieg-flat-residence/"
+  },
+
+  /* ── CONSTRUTORA ALLIANCE ── */
+  {
+    n: "Nai", c: "Construtora Alliance", b: "Cabo Branco", t: "Apartamento",
+    m: "108–663 m²", st: "obras",
+    d: "Arquitetura biofílica com garden, academia mirante, sunrise pool e wine bar.",
+    imgs: [
+      "imagens/nai/img-1.jpg",
+      "imagens/nai/img-2.jpg",
+      "imagens/nai/img-3.jpg",
+      "imagens/nai/img-4.jpg",
+      "imagens/nai/img-5.jpg",
+      "imagens/nai/img-6.jpg"
+    ],
+    link: "https://alliance.com.br/imovel/nai/"
+  },
+  {
+    n: "Tera", c: "Construtora Alliance", b: "Altiplano", t: "Apartamento",
+    m: "176–220 m²", q: "3 a 4 suítes", st: "lanc",
+    d: "Dois apartamentos por andar, todos voltados para o nascente com vista mar, rooftop com Sky Lounge e Sky Gym.",
+    imgs: [
+      "imagens/tera/img-1.jpg",
+      "imagens/tera/img-2.jpg",
+      "imagens/tera/img-3.jpg",
+      "imagens/tera/img-4.jpg",
+      "imagens/tera/img-5.jpg",
+      "imagens/tera/img-6.jpg"
+    ],
+    link: "https://alliance.com.br/imovel/tera/"
+  },
+  {
+    n: "Ibiá", c: "Construtora Alliance", b: "Praia da Pipa, Tibau do Sul/RN", t: "Apartamento",
+    m: "45–198 m²", q: "2 quartos", st: "lanc",
+    d: "Flats e duplex em Pipa, com piscina privativa ou solário e lazer integrado à mata.",
+    imgs: [
+      "imagens/ibia/img-1.jpg",
+      "imagens/ibia/img-2.jpg",
+      "imagens/ibia/img-3.jpg",
+      "imagens/ibia/img-4.jpg",
+      "imagens/ibia/img-5.jpg",
+      "imagens/ibia/img-6.jpg"
+    ],
+    link: "https://alliance.com.br/imovel/ibia/"
+  },
+  {
+    n: "Alameda dos Ventos", c: "Construtora Alliance", b: "Gramame", t: "Lote",
+    m: "Lotes de 200–395 m²", st: "lanc",
+    d: "Condomínio de lotes com mais de 27 mil m² de área de lazer.",
+    imgs: [
+      "imagens/alameda-dos-ventos/img-1.jpg",
+      "imagens/alameda-dos-ventos/img-2.jpg",
+      "imagens/alameda-dos-ventos/img-3.jpg",
+      "imagens/alameda-dos-ventos/img-4.jpg",
+      "imagens/alameda-dos-ventos/img-5.jpg",
+      "imagens/alameda-dos-ventos/img-6.jpg"
+    ],
+    link: "https://alliance.com.br/imovel/alameda-dos-ventos/"
+  },
+  {
+    n: "Aura", c: "Construtora Alliance", b: "Petrópolis, Natal/RN", t: "Apartamento",
+    m: "214,89 m²", st: "lanc",
+    d: "Um apartamento por andar em Natal, com rooftop Sky Gym e Sky Pub.",
+    imgs: [
+      "imagens/aura/img-1.jpg",
+      "imagens/aura/img-2.jpg",
+      "imagens/aura/img-3.jpg",
+      "imagens/aura/img-4.jpg",
+      "imagens/aura/img-5.jpg",
+      "imagens/aura/img-6.jpg"
+    ],
+    link: "https://alliance.com.br/imovel/aura/"
+  },
+  {
+    n: "Green House", c: "Construtora Alliance", b: "Portal do Sol", t: "Casa",
+    m: "182–215 m²", q: "3 a 4 suítes", st: "obras",
+    d: "Casas em condomínio imersas na Mata Atlântica, com piscinas, spa e quadras.",
+    imgs: [
+      "imagens/green-house/img-1.jpg",
+      "imagens/green-house/img-2.jpg",
+      "imagens/green-house/img-3.jpg",
+      "imagens/green-house/img-4.jpg",
+      "imagens/green-house/img-5.jpg",
+      "imagens/green-house/img-6.jpg"
+    ],
+    link: "https://alliance.com.br/imovel/green-house/"
+  },
+  {
+    n: "Alameda do Sol", c: "Construtora Alliance", b: "Gramame", t: "Lote",
+    m: "Lotes de 200–395 m²", st: "obras",
+    d: "Condomínio clube de 657 lotes próximo à orla e ao Polo Turístico de Cabo Branco.",
+    imgs: [
+      "imagens/alameda-do-sol/img-1.jpg",
+      "imagens/alameda-do-sol/img-2.jpg",
+      "imagens/alameda-do-sol/img-3.jpg",
+      "imagens/alameda-do-sol/img-4.jpg",
+      "imagens/alameda-do-sol/img-5.jpg",
+      "imagens/alameda-do-sol/img-6.jpg"
+    ],
+    link: "https://alliance.com.br/imovel/alameda-do-sol/"
+  },
+  {
+    n: "Native", c: "Construtora Alliance", b: "Bessa", t: "Apartamento",
+    m: "64–110 m²", st: "obras",
+    d: "Duas torres no Bessa com coworking, piscinas, academia e mini mercado.",
+    imgs: [
+      "imagens/native/img-1.jpg",
+      "imagens/native/img-2.jpg",
+      "imagens/native/img-3.jpg",
+      "imagens/native/img-4.jpg",
+      "imagens/native/img-5.jpg",
+      "imagens/native/img-6.jpg"
+    ],
+    link: "https://alliance.com.br/imovel/native/"
+  },
+  {
+    n: "Alliance Oro", c: "Construtora Alliance", b: "Altiplano", t: "Apartamento",
+    m: "162–215 m²", q: "3 a 4 suítes", st: "obras",
+    d: "Duas unidades por andar com lobby exclusivo, rooftop com academia e bar.",
+    imgs: [
+      "imagens/alliance-oro/img-1.jpg",
+      "imagens/alliance-oro/img-2.jpg",
+      "imagens/alliance-oro/img-3.jpg",
+      "imagens/alliance-oro/img-4.jpg",
+      "imagens/alliance-oro/img-5.jpg",
+      "imagens/alliance-oro/img-6.jpg"
+    ],
+    link: "https://alliance.com.br/imovel/alliance-oro/"
+  },
+  {
+    n: "Essence Ruy Carneiro", c: "Construtora Alliance", b: "Miramar", t: "Uso misto",
+    m: "36–109 m²", st: "obras",
+    d: "Apartamentos e lojas no Miramar, com piscinas, academia com vista mar e sky bar.",
+    imgs: [
+      "imagens/essence-ruy-carneiro/img-1.jpg",
+      "imagens/essence-ruy-carneiro/img-2.jpg",
+      "imagens/essence-ruy-carneiro/img-3.jpg",
+      "imagens/essence-ruy-carneiro/img-4.jpg",
+      "imagens/essence-ruy-carneiro/img-5.jpg",
+      "imagens/essence-ruy-carneiro/img-6.jpg"
+    ],
+    link: "https://alliance.com.br/imovel/essence-ruy-carneiro/"
+  },
+  {
+    n: "Bahay", c: "Construtora Alliance", b: "Ponta de Campina, Cabedelo", t: "Apartamento",
+    m: "65–190 m²", q: "2 a 3 suítes", st: "obras",
+    d: "Pé na areia em Ponta de Campina, com clube de lazer completo e rooftop.",
+    imgs: [
+      "imagens/bahay/img-1.jpg",
+      "imagens/bahay/img-2.jpg",
+      "imagens/bahay/img-3.jpg",
+      "imagens/bahay/img-4.jpg",
+      "imagens/bahay/img-5.jpg",
+      "imagens/bahay/img-6.jpg"
+    ],
+    link: "https://alliance.com.br/imovel/bahay/"
+  },
+  {
+    n: "Falésia", c: "Construtora Alliance", b: "Praia dos Seixas", t: "Apartamento",
+    m: "64–170 m²", q: "2 a 3 quartos", st: "pronto",
+    d: "Frente-mar na Praia dos Seixas, com piscinas, spa, academia e wine bar.",
+    imgs: [
+      "imagens/falesia/img-1.jpg",
+      "imagens/falesia/img-2.jpg",
+      "imagens/falesia/img-3.jpg",
+      "imagens/falesia/img-4.jpg",
+      "imagens/falesia/img-5.jpg",
+      "imagens/falesia/img-6.jpg"
+    ],
+    link: "https://alliance.com.br/imovel/falesia/"
+  },
+  {
+    n: "Horizon", c: "Construtora Alliance", b: "Altiplano", t: "Apartamento",
+    m: "33–160 m²", q: "1 a 3 quartos, com suíte", st: "pronto",
+    d: "Do 1 ao 3 quartos no Altiplano, com piscina aquecida no rooftop e bar de vinhos.",
+    imgs: [
+      "imagens/horizon/img-1.jpg",
+      "imagens/horizon/img-2.jpg",
+      "imagens/horizon/img-3.jpg",
+      "imagens/horizon/img-4.jpg",
+      "imagens/horizon/img-5.jpg"
+    ],
+    link: "https://alliance.com.br/imovel/horizon/"
+  },
+  {
+    n: "Paraíso do Atlântico Club Residence", c: "Construtora Alliance", b: "Ponta de Campina, Cabedelo", t: "Apartamento",
+    m: "65–135 m²", st: "pronto",
+    d: "16 mil m² à beira-mar em Ponta de Campina, com piscina de borda infinita e SPA.",
+    imgs: [
+      "imagens/paraiso-do-atlantico-club-residence/img-1.jpg",
+      "imagens/paraiso-do-atlantico-club-residence/img-2.jpg",
+      "imagens/paraiso-do-atlantico-club-residence/img-3.jpg",
+      "imagens/paraiso-do-atlantico-club-residence/img-4.jpg",
+      "imagens/paraiso-do-atlantico-club-residence/img-5.jpg",
+      "imagens/paraiso-do-atlantico-club-residence/img-6.jpg"
+    ],
+    link: "https://alliance.com.br/imovel/paraiso-do-atlantico-club-residence/"
+  },
+  {
+    n: "Mansões Wellington Barreto", c: "Construtora Alliance", b: "Altiplano", t: "Apartamento",
+    m: "414 m²", q: "5 suítes", st: "pronto",
+    d: "Alto padrão com 5 suítes e vista panorâmica para o mar, além de piscina aquecida com raia.",
+    imgs: [
+      "imagens/mansoes-wellington-barreto/img-1.jpg",
+      "imagens/mansoes-wellington-barreto/img-2.jpg",
+      "imagens/mansoes-wellington-barreto/img-3.jpg",
+      "imagens/mansoes-wellington-barreto/img-4.jpg",
+      "imagens/mansoes-wellington-barreto/img-5.jpg",
+      "imagens/mansoes-wellington-barreto/img-6.jpg"
+    ],
+    link: "https://alliance.com.br/imovel/mansoes-wellington-barreto/"
+  },
+
+  /* ── DELTA ENGENHARIA ── */
+  {
+    n: "Avoante", c: "Delta Engenharia", b: "Bessa", t: "Apartamento",
+    m: "45–267 m²", st: "pronto",
+    d: "Pé na areia no Bessa, com piscina de 40 m, terraço com vista mar e energia solar.",
+    imgs: [
+      "imagens/avoante/img-1.jpg",
+      "imagens/avoante/img-2.jpg",
+      "imagens/avoante/img-3.jpg",
+      "imagens/avoante/img-4.jpg",
+      "imagens/avoante/img-5.jpg",
+      "imagens/avoante/img-6.jpg"
+    ],
+    link: "https://deltaenge.com.br/empreendimento/avoante/"
+  },
+  {
+    n: "VOAL Residencial", c: "Delta Engenharia", b: "Bessa", t: "Apartamento",
+    m: "51,74–91,43 m²", q: "2 a 3 quartos, 1 suíte", st: "obras",
+    d: "Bessa com lazer na cobertura, piscina aquecida e vista mar; últimas unidades.",
+    imgs: [
+      "imagens/voal-residencial/img-1.jpg",
+      "imagens/voal-residencial/img-2.jpg",
+      "imagens/voal-residencial/img-3.jpg",
+      "imagens/voal-residencial/img-4.jpg",
+      "imagens/voal-residencial/img-5.jpg",
+      "imagens/voal-residencial/img-6.jpg"
+    ],
+    link: "https://deltaenge.com.br/empreendimento/voal-residencial/"
+  },
+  {
+    n: "THAI", c: "Delta Engenharia", b: "Camboinha, Cabedelo", t: "Apartamento",
+    m: "95,85–154,88 m²", q: "3 a 4 suítes", st: "obras",
+    d: "Em Camboinha, com 3 suítes e coberturas duplex de até 275 m².",
+    imgs: [
+      "imagens/thai/img-1.jpg",
+      "imagens/thai/img-2.jpg",
+      "imagens/thai/img-3.jpg",
+      "imagens/thai/img-4.jpg",
+      "imagens/thai/img-5.jpg",
+      "imagens/thai/img-6.jpg"
+    ],
+    link: "https://deltaenge.com.br/empreendimento/thai/"
+  },
+  {
+    n: "Delta Center", c: "Delta Engenharia", b: "Bancários", t: "Salas comerciais",
+    m: "32–40 m² por sala", st: "pronto",
+    d: "Edifício corporativo pronto: 174 salas, 32 lojas e mais de 320 vagas.",
+    imgs: [
+      "imagens/delta-center/img-1.jpg",
+      "imagens/delta-center/img-2.jpg",
+      "imagens/delta-center/img-3.jpg",
+      "imagens/delta-center/img-4.jpg",
+      "imagens/delta-center/img-5.jpg"
+    ],
+    link: "https://deltaenge.com.br/empreendimento/delta-center/"
+  },
+  {
+    n: "Ondas do Atlântico Residence Flat", c: "Delta Engenharia", b: "Cabo Branco", t: "Flat",
+    m: "40–73 m²", q: "1 a 2 quartos", st: "pronto",
+    d: "Flat pronto no Cabo Branco com piscina aquecida na cobertura e SPA.",
+    imgs: [
+      "imagens/ondas-do-atlantico-residence-flat/img-1.jpg",
+      "imagens/ondas-do-atlantico-residence-flat/img-2.jpg",
+      "imagens/ondas-do-atlantico-residence-flat/img-3.jpg",
+      "imagens/ondas-do-atlantico-residence-flat/img-4.jpg",
+      "imagens/ondas-do-atlantico-residence-flat/img-5.jpg",
+      "imagens/ondas-do-atlantico-residence-flat/img-6.jpg"
+    ],
+    link: "https://deltaenge.com.br/empreendimento/ondas-do-atlantico-residence-flat/"
+  },
+  {
+    n: "Orquídeas do Sul Residence Club", c: "Delta Engenharia", b: "Bancários", t: "Apartamento",
+    m: "43–68 m²", q: "1 a 3 quartos", st: "pronto",
+    d: "Condomínio clube entregue com lazer aquático de 50 m e automação predial.",
+    imgs: [
+      "imagens/orquideas-do-sul-residence-club/img-1.jpg",
+      "imagens/orquideas-do-sul-residence-club/img-2.jpg",
+      "imagens/orquideas-do-sul-residence-club/img-3.jpg",
+      "imagens/orquideas-do-sul-residence-club/img-4.jpg",
+      "imagens/orquideas-do-sul-residence-club/img-5.jpg",
+      "imagens/orquideas-do-sul-residence-club/img-6.jpg"
+    ],
+    link: "https://deltaenge.com.br/empreendimento/orquideas-do-sul-residence-club/"
+  },
+
+  /* ── SETAI GRUPO GP ── */
+  {
+    n: "Setai Beach Resort & Residence", c: "Setai Grupo GP", b: "Ponta de Campina, Cabedelo", t: "Resort residencial",
+    m: "", st: "",
+    d: "Resort residencial pé na areia em Ponta de Campina, projeto assinado por Leonardo Maia.",
+    imgs: [
+      "imagens/setai-beach-resort-residence/img-1.jpg",
+      "imagens/setai-beach-resort-residence/img-2.jpg",
+      "imagens/setai-beach-resort-residence/img-3.jpg",
+      "imagens/setai-beach-resort-residence/img-4.jpg",
+      "imagens/setai-beach-resort-residence/img-5.jpg",
+      "imagens/setai-beach-resort-residence/img-6.jpg"
+    ],
+    link: "https://www.setaigrupogp.com.br/empreendimentos/setai/beach"
+  },
+  {
+    n: "Setai Residences by Pininfarina", c: "Setai Grupo GP", b: "Altiplano", t: "Apartamento",
+    m: "", st: "",
+    d: "Assinatura Pininfarina no Altiplano: três torres, mini mall e rooftop com spa e piscina.",
+    imgs: [
+      "imagens/setai-residences-by-pininfarina/img-1.jpg",
+      "imagens/setai-residences-by-pininfarina/img-2.jpg",
+      "imagens/setai-residences-by-pininfarina/img-3.jpg",
+      "imagens/setai-residences-by-pininfarina/img-4.jpg",
+      "imagens/setai-residences-by-pininfarina/img-5.jpg",
+      "imagens/setai-residences-by-pininfarina/img-6.jpg"
+    ],
+    link: "https://www.setaigrupogp.com.br/empreendimentos/setai/pininfarina"
+  },
+  {
+    n: "Setai Miraj", c: "Setai Grupo GP", b: "Jardim Oceania", t: "Apartamento",
+    m: "92–120 m²", st: "",
+    d: "Torre com vista de 360 graus e lazer voltado ao Parque Parahyba 2.",
+    imgs: [
+      "imagens/setai-miraj/img-1.jpg",
+      "imagens/setai-miraj/img-2.jpg",
+      "imagens/setai-miraj/img-3.jpg",
+      "imagens/setai-miraj/img-4.jpg",
+      "imagens/setai-miraj/img-5.jpg",
+      "imagens/setai-miraj/img-6.jpg"
+    ],
+    link: "https://www.setaigrupogp.com.br/empreendimentos/setai/miraj"
+  },
+  {
+    n: "Heritage Summer", c: "Setai Grupo GP", b: "Ponta de Campina, Cabedelo", t: "Apartamento",
+    m: "23–146 m²", q: "1 a 2 quartos", st: "",
+    d: "Linha Heritage em Ponta de Campina, com arquitetura biofílica e lazer completo.",
+    imgs: [
+      "imagens/heritage-summer/img-1.jpg",
+      "imagens/heritage-summer/img-2.jpg",
+      "imagens/heritage-summer/img-3.jpg",
+      "imagens/heritage-summer/img-4.jpg",
+      "imagens/heritage-summer/img-5.jpg",
+      "imagens/heritage-summer/img-6.jpg"
+    ],
+    link: "https://www.setaigrupogp.com.br/empreendimentos/heritage/summer"
+  },
+
+  /* ── DRX CONSTRUTORA ── */
+  {
+    n: "Marall Park", c: "DRX Construtora", b: "Cabo Branco", t: "Apartamento",
+    m: "", st: "lanc",
+    d: "Novo empreendimento da DRX em Cabo Branco, onde o vento se transforma em arquitetura.",
+    imgs: [
+      "imagens/marall-park/img-1.jpg",
+      "imagens/marall-park/img-2.jpg"
+    ],
+    link: "https://drxconstrucoes.com.br/empreendimentos-drx/marall/",
+    drive: "https://drive.google.com/drive/folders/13PHzvjn1YhzQST8oS4mES3V0AoC8fltY",
+    tabela: "https://drive.google.com/file/d/1gKXLjiRHItnKEDCF45mZFYpRN8NDIggo/view",
+  },
+  {
+    n: "Sand Park", c: "DRX Construtora", b: "Bessa", t: "Apartamento",
+    m: "", st: "",
+    d: "Empreendimento da DRX no Bessa; material completo e fotos no Drive.",
+    imgs: [
+      "imagens/sand-park/img-1.jpg",
+      "imagens/sand-park/img-2.jpg"
+    ],
+    link: "https://drxconstrucoes.com.br/empreendimentos-drx/sand-park/",
+    drive: "https://drive.google.com/drive/folders/1-fnk4G2644OSdPU0H4FvcrahoJUHdZg-",
+    tabela: "https://drive.google.com/file/d/1miJyiXC1k__9rj7s7Q0n0F3SJPTO6oIM/view",
+  },
+  {
+    n: "Park Arbory Eco Home Design", c: "DRX Construtora", b: "Jardim Oceania", t: "Apartamento",
+    m: "", st: "",
+    d: "Eco Home Design da DRX no Jardim Oceania.",
+    imgs: [
+      "imagens/park-arbory-eco-home-design/img-1.jpg"
+    ],
+    link: "https://drxconstrucoes.com.br/empreendimentos-drx/park-arbory/",
+    drive: "https://drive.google.com/drive/folders/1WVdAcY6afjXAUVue6luhlTqjo-KGl8tk",
+    tabela: "https://drive.google.com/file/d/1YLC8KLZAJjWF6-29ghPqho7QJc5m76hp/view",
+  },
+  {
+    n: "Park H2Orizon Home View", c: "DRX Construtora", b: "Bessa", t: "Apartamento",
+    m: "", st: "",
+    d: "Home view da DRX no Bessa; consulte o material da construtora.",
+    imgs: [
+      "imagens/park-h2orizon-home-view/img-1.jpg",
+      "imagens/park-h2orizon-home-view/img-2.jpg",
+      "imagens/park-h2orizon-home-view/img-3.jpg",
+      "imagens/park-h2orizon-home-view/img-4.jpg",
+      "imagens/park-h2orizon-home-view/img-5.jpg",
+      "imagens/park-h2orizon-home-view/img-6.jpg"
+    ],
+    link: "https://drxconstrucoes.com.br/empreendimentos-drx/470/",
+    drive: "https://drive.google.com/drive/folders/1oyV_7hrjpWN3jDvDmftBnhgWc0Ype_NH",
+    tabela: "https://drive.google.com/file/d/1ExKcIZFDaV8hwjpGdY88CSw1Gc34PE8I/view",
+  },
+  {
+    n: "Reef Park", c: "DRX Construtora", b: "Cabo Branco", t: "Apartamento",
+    m: "", st: "",
+    d: "Empreendimento da DRX em Cabo Branco; fotos e detalhes no Drive.",
+    imgs: [
+      "imagens/reef-park/img-1.jpg",
+      "imagens/reef-park/img-2.jpg",
+      "imagens/reef-park/img-3.jpg",
+      "imagens/reef-park/img-4.jpg",
+      "imagens/reef-park/img-5.jpg",
+      "imagens/reef-park/img-6.jpg"
+    ],
+  },
+  {
+    n: "Ocean Art Park", c: "DRX Construtora", b: "João Pessoa", t: "Apartamento",
+    m: "", st: "",
+    d: "Empreendimento da DRX; material completo no Drive.",
+    imgs: [
+      "imagens/ocean-art-park/img-1.jpg",
+      "imagens/ocean-art-park/img-2.jpg",
+      "imagens/ocean-art-park/img-3.jpg",
+      "imagens/ocean-art-park/img-4.jpg",
+      "imagens/ocean-art-park/img-5.jpg",
+      "imagens/ocean-art-park/img-6.jpg"
+    ],
+    drive: "https://drive.google.com/drive/folders/1iv6XpssaerRfurej9Zq7PtOhV1pZUBdG",
+    tabela: "https://drive.google.com/file/d/1akJ3dOG1CeNNNzHl-RwWIKnqkuBG0PxH/view",
+  },
+  {
+    n: "Hyde Park", c: "DRX Construtora", b: "João Pessoa", t: "Apartamento",
+    m: "", st: "",
+    d: "Empreendimento da DRX; material completo no Drive.",
+    imgs: [
+      "imagens/hyde-park/img-1.jpg",
+      "imagens/hyde-park/img-2.jpg",
+      "imagens/hyde-park/img-3.jpg",
+      "imagens/hyde-park/img-4.jpg",
+      "imagens/hyde-park/img-5.jpg",
+      "imagens/hyde-park/img-6.jpg"
+    ],
+    drive: "https://drive.google.com/drive/folders/1oy50o9Nmq6AbL0L_4Q0jw-P7iJVeDsO6"
+  },
+
+  /* ── ADR EMPREENDIMENTOS ── */
+  {
+    n: "Nexus One", c: "ADR Empreendimentos", b: "João Pessoa", t: "Apartamento",
+    m: "", st: "",
+    d: "Ativo premium da ADR Empreendimentos; fotos e detalhes no Drive.",
+    imgs: [
+      "imagens/nexus-one/img-1.jpg",
+      "imagens/nexus-one/img-2.jpg",
+      "imagens/nexus-one/img-3.jpg",
+      "imagens/nexus-one/img-4.jpg",
+      "imagens/nexus-one/img-5.jpg",
+      "imagens/nexus-one/img-6.jpg"
+    ],
+    drive: "https://drive.google.com/drive/folders/1SXHikDbDlTE2yOAn-7b3ystZoR-GlMRZ",
+    tabela: "https://drive.google.com/file/d/1KzBddjnaSXq9CVy-C3ToIMR9MS6-AkXs/view",
+  },
+  {
+    n: "Mares Blanc", c: "ADR Empreendimentos", b: "João Pessoa", t: "Apartamento",
+    m: "", st: "",
+    d: "Coleção Mares da ADR Empreendimentos; fotos e detalhes no Drive.",
+    imgs: [
+      "imagens/mares-blanc/img-1.jpg",
+      "imagens/mares-blanc/img-2.jpg",
+      "imagens/mares-blanc/img-3.jpg",
+      "imagens/mares-blanc/img-4.jpg",
+      "imagens/mares-blanc/img-5.jpg",
+      "imagens/mares-blanc/img-6.jpg"
+    ],
+    drive: "https://drive.google.com/drive/folders/1YhtuxOFPDoKdRxwlXB8fkGaKYH0H1kLm",
+    tabela: "https://drive.google.com/file/d/1m3zUZfOXpidyUhpKBHgEssJ9m9dqHq8J/view",
+  },
+  {
+    n: "Mares Bessa", c: "ADR Empreendimentos", b: "Bessa", t: "Apartamento",
+    m: "", st: "",
+    d: "Coleção Mares da ADR Empreendimentos; fotos e detalhes no Drive.",
+    imgs: [
+      "imagens/mares-bessa/img-1.jpg",
+      "imagens/mares-bessa/img-2.jpg",
+      "imagens/mares-bessa/img-3.jpg",
+      "imagens/mares-bessa/img-4.jpg",
+      "imagens/mares-bessa/img-5.jpg",
+      "imagens/mares-bessa/img-6.jpg"
+    ],
+    drive: "https://drive.google.com/drive/folders/15wU8q9855mjQW9Ebxo_LxtJTySIdltJN",
+    tabela: "https://drive.google.com/file/d/16ZZfImP4HWghiipUhYNdW1TD96KsvIRQ/view",
+  },
+  {
+    n: "Mares Seaside", c: "ADR Empreendimentos", b: "João Pessoa", t: "Apartamento",
+    m: "", st: "",
+    d: "Coleção Mares da ADR Empreendimentos; fotos e detalhes no Drive.",
+    imgs: [
+      "imagens/mares-seaside/img-1.jpg",
+      "imagens/mares-seaside/img-2.jpg",
+      "imagens/mares-seaside/img-3.jpg",
+      "imagens/mares-seaside/img-4.jpg",
+      "imagens/mares-seaside/img-5.jpg",
+      "imagens/mares-seaside/img-6.jpg"
+    ],
+    drive: "https://drive.google.com/drive/folders/17Tx_D4MjSibmZC0sI3IjV7mDIVgiXoL_",
+    tabela: "https://drive.google.com/file/d/1f_n3vPdXSitpiFceV_vl90CduYqW1Gm4/view",
+  },
+  {
+    n: "Mares Seaview", c: "ADR Empreendimentos", b: "João Pessoa", t: "Apartamento",
+    m: "", st: "",
+    d: "Coleção Mares da ADR Empreendimentos; fotos e detalhes no Drive.",
+    imgs: [
+      "imagens/mares-seaview/img-1.jpg",
+      "imagens/mares-seaview/img-2.jpg",
+      "imagens/mares-seaview/img-3.jpg",
+      "imagens/mares-seaview/img-4.jpg",
+      "imagens/mares-seaview/img-5.jpg",
+      "imagens/mares-seaview/img-6.jpg"
+    ],
+    drive: "https://drive.google.com/drive/folders/1Hq7Q3IcGFKpx7-hWURiGkU8zP7dZE2CD",
+    tabela: "https://drive.google.com/file/d/1fGN5ubOaiJWt6vsIXuA1SduOOo5U-1g9/view",
+  },
+  {
+    n: "Mares Cabo Branco", c: "ADR Empreendimentos", b: "Cabo Branco", t: "Apartamento",
+    m: "", st: "",
+    d: "Coleção Mares da ADR Empreendimentos; fotos e detalhes no Drive.",
+    imgs: [
+      "imagens/mares-cabo-branco/img-1.jpg",
+      "imagens/mares-cabo-branco/img-2.jpg",
+      "imagens/mares-cabo-branco/img-3.jpg",
+      "imagens/mares-cabo-branco/img-4.jpg",
+      "imagens/mares-cabo-branco/img-5.jpg",
+      "imagens/mares-cabo-branco/img-6.jpg"
+    ],
+    drive: "https://drive.google.com/drive/folders/1Gcf97GZjyKdAOvQfefW2AyFVm5BXbS1T",
+    tabela: "https://drive.google.com/file/d/1lJ42yJS_E8Gn_RaqZK1BqgHuJRVJNJHK/view",
+  },
+
+  /* ── NEO EMPREENDIMENTOS ── */
+  {
+    n: "Leme by Neo", c: "Neo Empreendimentos", b: "João Pessoa", t: "Apartamento",
+    m: "", st: "",
+    d: "Lançamento da Neo Empreendimentos; material completo no Drive.",
+    imgs: [
+      "imagens/leme-by-neo/img-1.jpg",
+      "imagens/leme-by-neo/img-2.jpg",
+      "imagens/leme-by-neo/img-3.jpg",
+      "imagens/leme-by-neo/img-4.jpg",
+      "imagens/leme-by-neo/img-5.jpg",
+      "imagens/leme-by-neo/img-6.jpg"
+    ],
+    drive: "https://drive.google.com/drive/folders/1NmUcp49lDvwjVf9Q4xsHXFFhPBD5_r8E",
+    tabela: "https://drive.google.com/file/d/1r7niIlCmrDVmT7CmCglrtHBwP-KbQ077/view",
+  },
+  {
+    n: "Blanc by Neo", c: "Neo Empreendimentos", b: "João Pessoa", t: "Apartamento",
+    m: "", st: "",
+    d: "Lançamento da Neo Empreendimentos; material completo no Drive.",
+    imgs: [
+      "imagens/blanc-by-neo/img-1.jpg",
+      "imagens/blanc-by-neo/img-2.jpg",
+      "imagens/blanc-by-neo/img-3.jpg",
+      "imagens/blanc-by-neo/img-4.jpg",
+      "imagens/blanc-by-neo/img-5.jpg",
+      "imagens/blanc-by-neo/img-6.jpg"
+    ],
+    drive: "https://drive.google.com/drive/folders/1Pt71kP606nkPIW2lm-vRUu_aon97RYrG",
+    tabela: "https://drive.google.com/file/d/1dJXl3Gy1uOakr5yotWewYSt_ZmsDa7hB/view",
+  },
+  {
+    n: "Bauhaus by Neo", c: "Neo Empreendimentos", b: "João Pessoa", t: "Apartamento",
+    m: "", st: "",
+    d: "Lançamento da Neo Empreendimentos; material completo no Drive.",
+    imgs: [
+      "imagens/bauhaus-by-neo/img-1.jpg"
+    ],
+    drive: "https://drive.google.com/file/d/12Wv6X7OOpuWYEshmvXVguRVyieV0Jd0N/view"
+  }
+];
+
+/* ═══════════════ MOTOR DO CATÁLOGO ═══════════════ */
+const STATUS = {
+  pre:   { label: "Pré-lançamento" },
+  lanc:  { label: "Lançamento" },
+  obras: { label: "Em obras" },
+  pronto:{ label: "Pronto" }
+};
+
+const GRAD = {
+  "Nordeste Incorporações": ["#10343E", "#2B666F"],
+  "Construtora Alliance":   ["#14273A", "#33557A"],
+  "Delta Engenharia":       ["#33240F", "#8A6430"],
+  "Setai Grupo GP":         ["#1C1B18", "#5E4B2B"],
+  "DRX Construtora":        ["#122B24", "#2F5F4F"],
+  "ADR Empreendimentos":    ["#331B22", "#6E3B4A"],
+  "Neo Empreendimentos":    ["#24272C", "#505761"]
+};
+
+const BANDS = [
+  { img: "bessa.jpg", kicker: "Praia do Bessa · João Pessoa", title: "A vida acontece à beira-mar" },
+  { img: "farol.jpg", kicker: "Farol do Cabo Branco", title: "Onde o sol nasce primeiro" },
+  { img: "penha.jpg", kicker: "Litoral paraibano", title: "Onde o verde encontra o azul" }
+];
+
+const $ = (sel, el) => (el || document).querySelector(sel);
+const norm = s => (s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+const slug = s => norm(s).replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+const smallUrl = u => (u && u.indexOf("drive.google.com/thumbnail") !== -1) ? u.replace("sz=w1600", "sz=w400") : u;
+
+const state = { q: "", c: "", b: "", st: "" };
+
+function waLink(p) {
+  const msg = p
+    ? "Olá! Vi o imóvel " + p.n + " (" + p.b + ") no seu catálogo e gostaria de mais informações."
+    : "Olá! Vim pelo seu catálogo de imóveis e gostaria de mais informações.";
+  return "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(msg);
+}
+
+function initials(name) {
+  const words = name.split(/\s+/).filter(w => w.length > 2);
+  const use = words.length ? words.slice(0, 2) : [name[0]];
+  return use.map(w => w[0]).join("").toUpperCase();
+}
+
+function gradOf(p) {
+  return GRAD[p.c] || ["#17323E", "#3D646F"];
+}
+
+function filtered() {
+  return DATA.filter(p => {
+    if (state.st && p.st !== state.st) return false;
+    if (state.c && p.c !== state.c) return false;
+    if (state.b && p.b !== state.b) return false;
+    if (state.q) {
+      const hay = norm([p.n, p.c, p.b, p.t, p.d].join(" "));
+      if (!hay.includes(norm(state.q))) return false;
+    }
+    return true;
+  });
+}
+
+function makeCard(p) {
+  const el = document.createElement("article");
+  el.className = "card";
+  el.tabIndex = 0;
+  el.setAttribute("role", "button");
+  el.setAttribute("aria-label", "Ver detalhes de " + p.n);
+
+  const g = gradOf(p);
+  const img = (p.imgs && p.imgs.length)
+    ? '<img src="' + p.imgs[0] + '" alt="' + p.n + ' — ' + p.b + '" loading="lazy" onerror="this.remove()">'
+    : "";
+  const badge = p.st ? '<span class="badge b-' + p.st + '">' + STATUS[p.st].label + "</span>" : "";
+  const badgeTable = p.tabela ? '<span class="badge-table">Tabela de valores</span>' : "";
+  const meta = p.b + (p.m ? " · " + p.m : "");
+
+  el.innerHTML =
+    '<div class="media" style="--g1:' + g[0] + ";--g2:" + g[1] + '">' +
+      '<div class="ph"><span aria-hidden="true">' + initials(p.n) + "</span><em>" + p.n + "</em></div>" +
+      img + badge + badgeTable +
+    "</div>" +
+    '<div class="card-body">' +
+      '<p class="kicker">' + p.c + "</p>" +
+      "<h3>" + p.n + "</h3>" +
+      '<p class="meta">' + meta + "</p>" +
+      '<div class="card-foot"><span class="tipo">' + p.t + '</span><span class="more">Ver detalhes <span aria-hidden="true">→</span></span></div>' +
+    "</div>";
+
+  el.addEventListener("click", () => openModal(p));
+  el.addEventListener("keydown", e => {
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openModal(p); }
+  });
+  return el;
+}
+
+function makeBand(b) {
+  const el = document.createElement("div");
+  el.className = "grid-band";
+  el.style.backgroundImage = 'url("' + b.img + '")';
+  el.innerHTML = '<div><p class="band-kicker">' + b.kicker + "</p><h4>" + b.title + "</h4></div>";
+  return el;
+}
+
+function render() {
+  const grid = $("#grid");
+  const list = filtered();
+  grid.innerHTML = "";
+  let bi = 0;
+  list.forEach((p, i) => {
+    grid.appendChild(makeCard(p));
+    if ((i + 1) % 12 === 0 && i < list.length - 4) {
+      grid.appendChild(makeBand(BANDS[bi++ % BANDS.length]));
+    }
+  });
+  $("#count").textContent = list.length + (list.length === 1 ? " imóvel encontrado" : " imóveis encontrados");
+  $("#empty").hidden = list.length > 0;
+}
+
+/* ── Modal ── */
+const modal = $("#modal");
+let cur = null;
+let curImgIndex = 0;
+
+function openModal(p, skipHash) {
+  cur = p;
+  const g = gradOf(p);
+
+  const media = $("#mMedia");
+  if (p.imgs && p.imgs.length) {
+    media.innerHTML = '<img id="mImg" src="' + p.imgs[0] + '" alt="' + p.n + '">';
+  } else {
+    media.innerHTML = '<div class="m-ph" style="--g1:' + g[0] + ";--g2:" + g[1] + '">' +
+      '<span aria-hidden="true">' + initials(p.n) + "</span><em>" + p.n + "</em></div>";
+  }
+
+  const thumbs = $("#mThumbs");
+  thumbs.innerHTML = (p.imgs || []).map((u, i) =>
+    '<button class="thumb' + (i === 0 ? " on" : "") + '" data-i="' + i + '" aria-label="Foto ' + (i + 1) + '">' +
+    '<img src="' + smallUrl(u) + '" alt="" loading="lazy" onerror="this.closest(\'button\').style.display=\'none\'"></button>'
+  ).join("");
+  thumbs.hidden = !(p.imgs && p.imgs.length > 1);
+  curImgIndex = 0;
+  $("#mExpand").hidden = !(p.imgs && p.imgs.length);
+
+  $("#mKicker").textContent = p.c;
+  $("#mName").textContent = p.n;
+  $("#mMeta").textContent = [p.b, p.m].filter(Boolean).join(" · ");
+  $("#mDesc").textContent = p.d;
+
+  const specs = [
+    ["Localização", p.b],
+    ["Tipo", p.t],
+    ["Metragens", p.m || "Sob consulta"],
+    p.q ? ["Tipologias", p.q] : null,
+    ["Situação", p.st ? STATUS[p.st].label : "Consulte"],
+    ["Valor", "Sob consulta"]
+  ].filter(Boolean);
+
+  $("#mSpecs").innerHTML = specs.map(s =>
+    '<div class="spec"><span>' + s[0] + "</span><strong>" + s[1] + "</strong></div>"
+  ).join("");
+
+  $("#mWa").href = waLink(p);
+
+  const site = $("#mSite");
+  if (p.link) { site.href = p.link; site.hidden = false; } else { site.hidden = true; }
+
+  const drive = $("#mDrive");
+  if (p.drive) { drive.href = p.drive; drive.hidden = false; } else { drive.hidden = true; }
+
+  const emb = $("#mTableEmbed");
+  const tabWa = $("#mTabelaWa");
+  const frame = $("#mTableFrame");
+  if (p.tabela) {
+    emb.hidden = false;
+    emb.open = false;
+    const fid = (p.tabela.match(/\/d\/([\w-]+)/) || [])[1];
+    frame.dataset.src = fid ? "https://drive.google.com/file/d/" + fid + "/preview" : "";
+    frame.removeAttribute("src");
+    $("#mTabela").href = p.tabela;
+    tabWa.hidden = true;
+  } else {
+    emb.hidden = true;
+    emb.open = false;
+    frame.removeAttribute("src");
+    tabWa.hidden = false;
+    tabWa.href = "https://wa.me/" + CONFIG.whatsapp + "?text=" +
+      encodeURIComponent("Olá! Pode me enviar a tabela de valores atualizada do imóvel " + p.n + " (" + p.b + ")?");
+  }
+
+  modal.classList.add("open");
+  modal.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+  try { if (!skipHash) history.replaceState(null, "", "#" + slug(p.n)); } catch (e) {}
+  $("#modal .sheet").focus({ preventScroll: true });
+}
+
+function closeModal() {
+  modal.classList.remove("open");
+  modal.setAttribute("aria-hidden", "true");
+  document.body.style.overflow = "";
+  const emb = $("#mTableEmbed");
+  if (emb) emb.open = false;
+  const frame = $("#mTableFrame");
+  if (frame) frame.removeAttribute("src");
+  try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+}
+
+$("#mClose").addEventListener("click", closeModal);
+modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
+document.addEventListener("keydown", e => {
+  if (present.classList.contains("open")) {
+    if (e.key === "Escape") { closePresent(); return; }
+    if (e.key === "ArrowLeft") { presentStep(-1); return; }
+    if (e.key === "ArrowRight") { presentStep(1); return; }
+  }
+  if (e.key === "Escape" && modal.classList.contains("open")) closeModal();
+});
+
+$("#mThumbs").addEventListener("click", e => {
+  const btn = e.target.closest(".thumb");
+  if (!btn || !cur || !cur.imgs) return;
+  const i = Number(btn.dataset.i);
+  curImgIndex = i;
+  const img = $("#mImg");
+  if (img) img.src = cur.imgs[i];
+  document.querySelectorAll("#mThumbs .thumb").forEach(t => t.classList.remove("on"));
+  btn.classList.add("on");
+});
+
+$("#mTableEmbed").addEventListener("toggle", () => {
+  const emb = $("#mTableEmbed");
+  const frame = $("#mTableFrame");
+  if (emb.open && frame.dataset.src && !frame.getAttribute("src")) frame.src = frame.dataset.src;
+});
+
+/* ── Apresentação em tela cheia ── */
+const present = $("#present");
+let pList = [], pIndex = 0, pProp = null;
+
+function renderPresent() {
+  $("#pImg").src = pList[pIndex];
+  $("#pImg").alt = pProp.n + " — foto " + (pIndex + 1) + " de " + pList.length;
+  $("#pCount").textContent = (pIndex + 1) + " / " + pList.length;
+  document.querySelectorAll("#pThumbs .pthumb").forEach((t, i) => t.classList.toggle("on", i === pIndex));
+  if (pList.length > 1) { const im = new Image(); im.src = pList[(pIndex + 1) % pList.length]; }
+}
+
+function presentStep(dir) {
+  if (!pList.length) return;
+  pIndex = (pIndex + dir + pList.length) % pList.length;
+  renderPresent();
+}
+
+function openPresent(p, startIndex) {
+  if (!p.imgs || !p.imgs.length) return;
+  pProp = p; pList = p.imgs.slice();
+  pIndex = Math.min(Math.max(0, startIndex || 0), pList.length - 1);
+  $("#pName").textContent = p.n;
+  $("#pThumbs").innerHTML = pList.map((u, i) =>
+    '<button class="pthumb' + (i === pIndex ? " on" : "") + '" data-i="' + i + '" aria-label="Foto ' + (i + 1) + '">' +
+    '<img src="' + smallUrl(u) + '" alt="" loading="lazy" onerror="this.closest(\'button\').style.display=\'none\'"></button>'
+  ).join("");
+  renderPresent();
+  present.classList.add("open");
+  present.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+  $("#pClose").focus({ preventScroll: true });
+  try {
+    if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
+      document.documentElement.requestFullscreen().catch(() => {});
+    }
+  } catch (e) {}
+}
+
+function closePresent() {
+  present.classList.remove("open");
+  present.setAttribute("aria-hidden", "true");
+  if (!modal.classList.contains("open")) document.body.style.overflow = "";
+  if (document.fullscreenElement) { try { document.exitFullscreen(); } catch (e) {} }
+}
+
+$("#pClose").addEventListener("click", closePresent);
+$("#pPrev").addEventListener("click", () => presentStep(-1));
+$("#pNext").addEventListener("click", () => presentStep(1));
+
+$("#pThumbs").addEventListener("click", e => {
+  const btn = e.target.closest(".pthumb");
+  if (!btn || !pList.length) return;
+  pIndex = Number(btn.dataset.i) || 0;
+  renderPresent();
+});
+
+$("#mExpand").addEventListener("click", () => { if (cur) openPresent(cur, curImgIndex); });
+$("#mMedia").addEventListener("click", e => {
+  if (e.target && e.target.id === "mImg" && cur) openPresent(cur, curImgIndex);
+});
+
+/* deslizar (touch) e arrastar (mouse) */
+let pTouchX = null, pTouchY = null;
+const pStage = $("#pStage");
+pStage.addEventListener("touchstart", e => {
+  const t = e.changedTouches[0];
+  pTouchX = t.clientX; pTouchY = t.clientY;
+}, { passive: true });
+pStage.addEventListener("touchend", e => {
+  if (pTouchX === null) return;
+  const t = e.changedTouches[0];
+  const dx = t.clientX - pTouchX, dy = t.clientY - pTouchY;
+  if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) presentStep(dx < 0 ? 1 : -1);
+  pTouchX = pTouchY = null;
+}, { passive: true });
+
+let pMouseX = null;
+pStage.addEventListener("pointerdown", e => { if (e.pointerType === "mouse") pMouseX = e.clientX; });
+pStage.addEventListener("pointerup", e => {
+  if (e.pointerType !== "mouse" || pMouseX === null) return;
+  const dx = e.clientX - pMouseX;
+  if (Math.abs(dx) > 60) presentStep(dx < 0 ? 1 : -1);
+  pMouseX = null;
+});
+
+/* ── Copiar link do imóvel ── */
+function toast(msg) {
+  const t = $("#toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => t.classList.remove("show"), 2600);
+}
+
+$("#mCopy").addEventListener("click", async () => {
+  const url = location.href;
+  try {
+    await navigator.clipboard.writeText(url);
+    toast("Link do imóvel copiado! Envie para o cliente.");
+  } catch (e) {
+    const ta = document.createElement("textarea");
+    ta.value = url;
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); toast("Link do imóvel copiado!"); }
+    catch (_) { toast("Copie o endereço da barra do navegador."); }
+    ta.remove();
+  }
+});
+
+/* ── Filtros ── */
+$("#q").addEventListener("input", e => { state.q = e.target.value; render(); });
+$("#fConstrutora").addEventListener("change", e => { state.c = e.target.value; render(); });
+$("#fBairro").addEventListener("change", e => { state.b = e.target.value; render(); });
+
+$("#chips").addEventListener("click", e => {
+  const chip = e.target.closest(".chip");
+  if (!chip) return;
+  state.st = chip.dataset.st;
+  document.querySelectorAll("#chips .chip").forEach(c => c.classList.toggle("on", c === chip));
+  render();
+});
+
+/* ── Init ── */
+function init() {
+  $("#brandName").textContent = CONFIG.brand;
+  $("#brandFoot").textContent = CONFIG.brand;
+  $("#brokerName").textContent = CONFIG.broker;
+  $("#creci").textContent = CONFIG.creci;
+  $("#monogram").textContent = initials(CONFIG.brand);
+  $("#monogramFoot").textContent = initials(CONFIG.brand);
+  if (CONFIG.photo) {
+    const av = '<img src="' + CONFIG.photo + '" alt="' + CONFIG.broker + '">';
+    $("#monogram").innerHTML = av;
+    $("#monogramFoot").innerHTML = av;
+  }
+
+  $("#qrTop").addEventListener("click", function () {
+    var url = (CONFIG.publicUrl && CONFIG.publicUrl.trim()) ? CONFIG.publicUrl.trim() : location.href;
+    var box = $("#qrbox");
+    box.innerHTML = "";
+    try {
+      if (typeof QRCode !== "undefined") {
+        new QRCode(box, { text: url, width: 300, height: 300, correctLevel: QRCode.CorrectLevel.M });
+      } else {
+        var img = document.createElement("img");
+        img.width = 300; img.height = 300;
+        img.src = "https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=" + encodeURIComponent(url);
+        box.appendChild(img);
+      }
+    } catch (e) { box.textContent = "Não foi possível gerar o QR."; }
+    $("#qrUrl").textContent = url;
+    $("#qrModal").classList.add("open");
+  });
+  $("#qrClose").addEventListener("click", function () { $("#qrModal").classList.remove("open"); });
+  $("#qrModal").addEventListener("click", function (e) {
+    if (e.target === $("#qrModal")) $("#qrModal").classList.remove("open");
+  });
+
+  // QR fixo no rodapé (ao lado do WhatsApp)
+  function qrTargetUrl() {
+    return (CONFIG.publicUrl && CONFIG.publicUrl.trim()) ? CONFIG.publicUrl.trim() : location.href;
+  }
+  try {
+    if (typeof QRCode !== "undefined") {
+      new QRCode($("#footQr"), { text: qrTargetUrl(), width: 120, height: 120, correctLevel: QRCode.CorrectLevel.M });
+    } else {
+      var fimg = document.createElement("img");
+      fimg.src = "https://api.qrserver.com/v1/create-qr-code/?size=120x120&data=" + encodeURIComponent(qrTargetUrl());
+      $("#footQr").appendChild(fimg);
+    }
+  } catch (e) {}
+  $("#footQrBtn").addEventListener("click", function () { $("#qrTop").click(); });
+
+  const genericWa = waLink(null);
+  $("#topWa").href = genericWa;
+  $("#footWa").href = genericWa;
+  $("#fab").href = genericWa;
+  $("#ctaWa").href = genericWa;
+
+  const insta = $("#footInsta");
+  if (CONFIG.instagram) { insta.href = CONFIG.instagram; insta.hidden = false; }
+  const ctaInsta = $("#ctaInsta");
+  if (CONFIG.instagram) { ctaInsta.href = CONFIG.instagram; ctaInsta.hidden = false; }
+
+  $("#statImoveis").textContent = DATA.length;
+  $("#statConstrutoras").textContent = new Set(DATA.map(p => p.c)).size;
+  $("#statBairros").textContent = new Set(DATA.map(p => p.b)).size;
+
+  const construtoras = [...new Set(DATA.map(p => p.c))].sort((a, b) => a.localeCompare(b, "pt-BR"));
+  const selC = $("#fConstrutora");
+  construtoras.forEach(c => {
+    const o = document.createElement("option");
+    o.value = c; o.textContent = c;
+    selC.appendChild(o);
+  });
+
+  const bairros = [...new Set(DATA.map(p => p.b))].sort((a, b) => a.localeCompare(b, "pt-BR"));
+  const selB = $("#fBairro");
+  bairros.forEach(b => {
+    const o = document.createElement("option");
+    o.value = b; o.textContent = b;
+    selB.appendChild(o);
+  });
+
+  render();
+
+  /* link direto para um imóvel (#nome-do-imovel) */
+  const h = decodeURIComponent(location.hash.replace(/^#/, ""));
+  if (h) {
+    const p = DATA.find(x => slug(x.n) === h);
+    if (p) setTimeout(() => openModal(p, true), 80);
+  }
+}
+
+init();
+</script>
+</body>
+</html>
